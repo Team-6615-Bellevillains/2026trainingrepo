@@ -15,51 +15,35 @@ import edu.wpi.first.wpilibj.drive.DifferentialDrive;
  * Every driving command will speak to this
  */
 public class DriveSubsystem extends SubsystemBase {
-    
-    /*
-     * Here we initialize our left and right motor.
-     * 
-     * private: this class is the only class that can see it
-     * final: nothing can change this variable except itself
-     * PWMSparkMax: interfaces with the sparkmax motors based on id
-     */
+
+    // Defining motors based on ID and motor type
     private final SparkMax leftMotor = new SparkMax(2, MotorType.kBrushed);
     private final SparkMax rightMotor = new SparkMax(1, MotorType.kBrushed);
 
-    /*
-     * When we intialize our class by making an object, this will be called
-     * Here we invert the right motor so that it can turn the correct direction.
-     */
+    // Initializing the DriveSubystem class
     public DriveSubsystem() {
-        SparkMaxConfig config = new SparkMaxConfig();
-        config.inverted(true);  // mark this side inverted
 
-        rightMotor.configure(
-            config,
-            ResetMode.kResetSafeParameters, 
-            PersistMode.kPersistParameters
+        /* INVERTING RIGHT MOTOR */
+        SparkMaxConfig config = new SparkMaxConfig();
+        config.inverted(true);  // makes the inverted configuration
+
+        rightMotor.configure( // Configures the right motor
+            config, // The configuration we want to apply
+            ResetMode.kResetSafeParameters, // Puts safe parameters on the motor
+            PersistMode.kPersistParameters // Safes to motor nonviolite memory to survive power cycles
         );
+
     }
 
-    /*
-     * DifferentialDrive handles arcade and tank drive mode math for us
-     */
+    // DifferentialDrive handles arcade and tank drive mode math for us.
     private final DifferentialDrive drive = new DifferentialDrive(leftMotor, rightMotor);
 
-    /*
-     * Here we define arcadeDrive which will tell the robot how to move for
-     * given forward and rotation values. As said previously, the DifferentialDrive
-     * object allows us to not have to worry at all about the motor math!
-     */
+    // A method we can call outside DriveSubsytem
     public void arcadeDrive(double forward, double rotation) {
-        drive.arcadeDrive(-forward, -rotation);
+        drive.arcadeDrive(-forward, -rotation); // Negative because I inverted the wrong motor...
     }
 
-    /*
-     * A defined stop command for when we aren't trying to move. If we don't have
-     * this defined, the robot may continue to move based on the last values passed to
-     * it instead of stopping.
-     */
+    // A stop command that we won't use but is good as an example.
     public void stop() {
         drive.arcadeDrive(0, 0);
     }
