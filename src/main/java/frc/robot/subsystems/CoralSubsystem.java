@@ -11,7 +11,7 @@ public class CoralSubsystem extends SubsystemBase {
     private final TalonSRX coralSpitter = new TalonSRX(1);
 
     // A method we can call to spit coral
-    private void spitCoral() {
+    public void spitCoral() {
         coralSpitter.set(TalonSRXControlMode.PercentOutput, -0.5); // Sets the motor speed to negative (backwards) 50%
     }
 
