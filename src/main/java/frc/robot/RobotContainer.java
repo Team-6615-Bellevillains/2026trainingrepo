@@ -7,9 +7,7 @@ package frc.robot;
 import edu.wpi.first.wpilibj2.command.Command;
 import edu.wpi.first.wpilibj2.command.Commands;
 import edu.wpi.first.wpilibj2.command.button.CommandXboxController;
-import frc.robot.commands.DefaultDrive;
 import frc.robot.commands.TurnToAprilTag;
-import frc.robot.commands.SpitCoral;
 import frc.robot.subsystems.CoralSubsystem;
 import frc.robot.subsystems.DriveSubsystem;
 
@@ -25,10 +23,10 @@ public class RobotContainer {
 
   private void configureBindings() {
     // Drive Command
-    drive.setDefaultCommand(DefaultDrive.create(drive, driverController));
+    drive.setDefaultCommand(drive.drive(driverController));
 
     // Spit Coral Command
-    driverController.a().whileTrue(SpitCoral.create(coralSpitter));
+    driverController.a().whileTrue(coralSpitter.spitCoralCommand());
 
     // Autoalign Command
     driverController.b().whileTrue(TurnToAprilTag.create(drive));

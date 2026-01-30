@@ -15,9 +15,9 @@ public class CoralSubsystem extends SubsystemBase {
         coralSpitter.set(TalonSRXControlMode.PercentOutput, -0.5); // Sets the motor speed to negative (backwards) 50%
     }
 
-    /* ### Moved as a command in the commands folder ###
-    public Command spitCoral() {
-        return this.runEnd(() -> spitCoralMethod(), () -> {coralSpitter.set(TalonSRXControlMode.PercentOutput, 0);});
+   
+    public Command spitCoralCommand() {
+        return this.runEnd(() -> spitCoral(), () -> {coralSpitter.set(TalonSRXControlMode.PercentOutput, 0);});
     }
-    */
+    
 }

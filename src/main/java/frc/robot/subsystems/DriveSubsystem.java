@@ -1,6 +1,8 @@
 package frc.robot.subsystems;
 
+import edu.wpi.first.wpilibj2.command.Command;
 import edu.wpi.first.wpilibj2.command.SubsystemBase;
+import edu.wpi.first.wpilibj2.command.button.CommandXboxController;
 
 import com.revrobotics.spark.config.SparkMaxConfig;
 import com.revrobotics.PersistMode;
@@ -46,5 +48,9 @@ public class DriveSubsystem extends SubsystemBase {
     // A stop command that we won't use but is good as an example.
     public void stop() {
         drive.arcadeDrive(0, 0);
+    }
+
+    public Command drive(CommandXboxController controller) {
+        return this.run(() -> {this.arcadeDrive(controller.getLeftY(), controller.getRightX());});
     }
 }
